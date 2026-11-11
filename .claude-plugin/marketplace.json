@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Google Maps lead generation & website opportunity discovery skill powered by ScrapeGraphAI for Claude Code",
-    "version": "1.0.1"
+    "version": "1.0.2"
   },
   "plugins": [
     {
       "name": "google-maps-lead-generation",
       "description": "Systematic geographic lead discovery and website opportunity identification across Google Maps",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "repository": "https://github.com/ahmmikun/google-maps-lead-generation"
     }
   ]

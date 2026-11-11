@@ -11,4 +11,4 @@ When processing requests to scrape, collect, or find local leads across any geog
    - Missing URL or social profile (Facebook, Instagram, etc.) → Qualified Lead.
    - Standalone website unreachable (HTTP 4xx/5xx/timeout/SSL) → Qualified Lead.
    - Verified active website (HTTP 200/300) → Excluded from opportunity list.
-6. **Deliverables**: Output both `[location]_[niche]_all_leads.csv` and `[location]_[niche]_website_opportunity_leads.csv` with standard 14 fields in UTF-8-SIG.
+6. **Deliverables & Review Sorting**: Output both `[location]_[niche]_all_leads.csv` and `[location]_[niche]_website_opportunity_leads.csv` with standard 14 fields in UTF-8-SIG. Both CSV files must be independently sorted by the `reviews` column in descending numerical order (highest Google review counts first, lowest last; missing or invalid review counts moved to the bottom) while preserving all existing data and columns.

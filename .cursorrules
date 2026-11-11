@@ -32,5 +32,6 @@ When asked to find businesses, scrape Google Maps, generate B2B leads, or identi
    - Always output two CSV files in UTF-8-SIG encoding:
      a) `output/[location]_[niche]_all_leads.csv`
      b) `output/[location]_[niche]_website_opportunity_leads.csv`
+   - Both CSV files must be independently sorted by the `reviews` column in descending numerical order (highest Google review counts first, lowest last; missing or invalid review counts moved to the bottom) while preserving all existing data and columns.
    - Include all 14 standard schema fields:
      `business_name`, `category`, `phone`, `address`, `rating`, `reviews`, `website`, `website_type`, `website_status`, `website_status_code`, `website_status_detail`, `lead_reason`, `place_url`, `source_query`.

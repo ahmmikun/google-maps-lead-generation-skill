@@ -27,7 +27,18 @@ Both final CSV files (`[location]_[niche]_all_leads.csv` and `[location]_[niche]
 
 ---
 
-## 2. Enumerated Values
+## 2. Independent Review Count Sorting Contract
+
+Both final CSV deliverables (`[location]_[niche]_all_leads.csv` and `[location]_[niche]_website_opportunity_leads.csv`) must be **independently sorted by the `reviews` column in descending numerical order**:
+
+* **Descending Numerical Order**: Businesses with the highest Google review counts appear at the top, and businesses with the lowest review counts appear at the bottom.
+* **Review Count Parsing**: Raw review strings (such as `(124)`, `87 reviews`, or `1,245`) must be parsed to extract the underlying integer value for sorting comparison.
+* **Missing & Invalid Values at the Bottom**: Any records with missing (`None`, empty string, `null`, `NaN`), non-numeric, or unparseable review values are moved to the bottom of the dataset.
+* **Full Data & Column Preservation**: All 14 schema columns, existing rows, and original raw values (including un-mutated review strings like `(87)`) are strictly preserved.
+
+---
+
+## 3. Enumerated Values
 
 ### `website_type`
 * `none`: No website was listed on Google Maps.
@@ -57,7 +68,7 @@ Both final CSV files (`[location]_[niche]_all_leads.csv` and `[location]_[niche]
 
 ---
 
-## 3. Intermediate Artifact Schemas
+## 4. Intermediate Artifact Schemas
 
 ### `place_hrefs.json`
 Dictionary keyed by Google Maps Place ID (or place URL fallback):

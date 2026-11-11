@@ -11,4 +11,4 @@ Copy this file to `AGENTS.md` or `.agents/skills/google-maps-lead-generation/AGE
   - Missing URL or social profile (Facebook, Instagram, LinkedIn, TikTok, WhatsApp) → Qualified lead (`not_own_website`).
   - Standalone website unreachable (HTTP 4xx/5xx/timeout/SSL) → Qualified lead (`website_down_*`).
   - Active website (HTTP 200/300) → Excluded from opportunity list.
-- **Deliverables**: Output dual CSVs in UTF-8-SIG (`[location]_[niche]_all_leads.csv` and `[location]_[niche]_website_opportunity_leads.csv`) using the 14-field schema.
+- **Deliverables & Sorting**: Output dual CSVs in UTF-8-SIG (`[location]_[niche]_all_leads.csv` and `[location]_[niche]_website_opportunity_leads.csv`) using the 14-field schema, independently sorted by `reviews` in descending numerical order (highest review counts first, lowest last; missing or invalid review counts at bottom) while preserving all existing data and columns.

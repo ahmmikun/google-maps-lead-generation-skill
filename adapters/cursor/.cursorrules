@@ -30,4 +30,5 @@ Copy this file to `.cursorrules` in your project root.
    - Always output two CSV files in UTF-8-SIG encoding:
      a) `output/[location]_[niche]_all_leads.csv`
      b) `output/[location]_[niche]_website_opportunity_leads.csv`
+   - Both CSV files independently sorted by `reviews` in descending numerical order (highest counts first, lowest last; missing or invalid review counts at bottom) while preserving all existing data and columns.
    - Include all 14 standard schema fields.

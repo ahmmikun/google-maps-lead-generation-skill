@@ -23,6 +23,7 @@ These instructions guide GitHub Copilot in executing local lead generation, Goog
    - Test standalone websites with HTTP GET (12s timeout, 1 retry). Classify unreachable sites as `website_down_*` (qualified outreach leads).
    - Exclude verified active sites (`has_website_up`) from the opportunity deliverable.
 
-5. **Dual CSV Export**:
+5. **Dual CSV Export & Review Sorting**:
    - Export both `[location]_[niche]_all_leads.csv` and `[location]_[niche]_website_opportunity_leads.csv`.
+   - Independently sort both CSV files by the `reviews` column in descending numerical order (highest Google review counts first, lowest last; missing or invalid review counts moved to the bottom) while preserving all existing data and columns.
    - Adhere strictly to the 14-column schema in UTF-8-SIG encoding.

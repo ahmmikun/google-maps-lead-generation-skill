@@ -26,10 +26,12 @@ When the user asks you to find businesses, scrape Google Maps, generate B2B lead
    - Test standalone websites with HTTP GET requests (12s timeout, 1 retry). Classify unreachable sites as `website_down_*` (qualified outreach leads).
    - Exclude verified active sites (`has_website_up`) from the opportunity deliverable.
 
-4. DELIVERABLE CONTRACT (14 FIELDS):
+4. DELIVERABLE CONTRACT (14 FIELDS & REVIEW SORTING):
    Produce both deliverables formatted in CSV (UTF-8-SIG):
    1. [location]_[niche]_all_leads.csv (All unique discovered businesses)
    2. [location]_[niche]_website_opportunity_leads.csv (High-intent website opportunities)
+
+   Both CSV files must be independently sorted by the `reviews` column in descending numerical order, placing businesses with the highest Google review counts first and the lowest last; move missing or invalid review counts to the bottom while preserving all existing data and columns.
 
    Columns:
    business_name, category, phone, address, rating, reviews, website, website_type, website_status, website_status_code, website_status_detail, lead_reason, place_url, source_query.

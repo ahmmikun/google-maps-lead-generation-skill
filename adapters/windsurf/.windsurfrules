@@ -14,3 +14,4 @@ Copy this file to `.windsurfrules` in your project root.
 7. Generate two standardized CSV outputs in UTF-8-SIG encoding:
    - `output/[location]_[niche]_all_leads.csv`
    - `output/[location]_[niche]_website_opportunity_leads.csv`
+   independently sorted by `reviews` in descending numerical order (highest counts first, lowest last; missing or invalid review counts at bottom) while preserving all existing data and columns.

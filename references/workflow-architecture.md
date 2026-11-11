@@ -39,6 +39,7 @@ This document describes the end-to-end architecture of the **Google Maps Lead Ge
   ▼
 [ 5. CSV EXPORT & REASON BREAKDOWN ]
   ├─ Standardizes 14-field production schema (UTF-8-SIG for Excel/CRM)
+  ├─ Independently sorts both datasets by `reviews` column in descending numerical order (missing/invalid at bottom)
   ├─ Generates `[location]_[niche]_all_leads.csv` (Complete dataset)
   ├─ Generates `[location]_[niche]_website_opportunity_leads.csv` (Filtered website opportunities)
   └─ Prints execution statistics and status breakdown
@@ -64,6 +65,7 @@ This document describes the end-to-end architecture of the **Google Maps Lead Ge
 * **Categorization Engine**: Separates commercial websites from social media pages and directory listings before initiating network requests.
 * **Concurrency & Resilience**: Non-destructive HTTP GET requests with custom User-Agent headers, testing reachability with automatic retries for transient errors.
 
-### D. Dual CSV Delivery
-* **Complete Leads Dataset**: Contains every discovered business lead within the target geography.
-* **Website Opportunity Dataset**: Filters exclusively for businesses lacking a functional website (no website listed, social/directory profile only, or verified broken URL).
+### D. Dual CSV Delivery & Independent Review Sorting
+* **Complete Leads Dataset**: Contains every discovered business lead within the target geography, independently sorted by the `reviews` column in descending numerical order (highest reviews first, lowest last; missing or invalid review counts at bottom).
+* **Website Opportunity Dataset**: Filters exclusively for businesses lacking a functional website (no website listed, social/directory profile only, or verified broken URL), independently sorted by the `reviews` column in descending numerical order (highest reviews first, lowest last; missing or invalid review counts at bottom).
+* **Data Preservation**: Preserves all 14 schema columns and original cell values without data loss or truncation.

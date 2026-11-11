@@ -14,4 +14,4 @@ When processing business lead generation, Google Maps extraction, or website opp
 7. Generate two standardized CSV outputs in UTF-8-SIG encoding:
    - `output/[location]_[niche]_all_leads.csv`
    - `output/[location]_[niche]_website_opportunity_leads.csv`
-   following the 14-column schema defined in `references/data-schema.md`.
+   following the 14-column schema defined in `references/data-schema.md`. Both CSV files must be independently sorted by the `reviews` column in descending numerical order (highest Google review counts first, lowest last; missing or invalid review counts moved to the bottom) while preserving all existing data and columns.

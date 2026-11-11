@@ -10,4 +10,4 @@ Copy this file to `.clinerules` in your project root.
    - `none` or social profiles (Facebook, Instagram, LinkedIn, TikTok, WhatsApp) → Qualified outreach lead.
    - Broken websites (HTTP 4xx/5xx/SSL/DNS/timeout) verified via HTTP check → Qualified outreach lead.
    - Reachable websites (HTTP 200/300) → Excluded from opportunity list.
-6. **Deliverables**: Always generate dual CSV files in UTF-8-SIG (`output/[location]_[niche]_all_leads.csv` and `output/[location]_[niche]_website_opportunity_leads.csv`) using the 14-field schema.
+6. **Deliverables & Review Sorting**: Always generate dual CSV files in UTF-8-SIG (`output/[location]_[niche]_all_leads.csv` and `output/[location]_[niche]_website_opportunity_leads.csv`) using the 14-field schema. Both files must be independently sorted by the `reviews` column in descending numerical order (highest counts first, lowest last; missing or invalid review counts at bottom) while preserving all existing data and columns.

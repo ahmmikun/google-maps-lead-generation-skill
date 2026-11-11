@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Python 3.10+, Playwright Chromium, internet access, and an LLM API key (OpenAI, Gemini, Anthropic, or local Ollama).
 metadata:
   author: ahmmikun
-  version: "1.0.0"
+  version: "1.0.2"
   framework: scrapegraphai
   specification: https://agentskills.io
 ---
@@ -29,7 +29,7 @@ A comprehensive, LLM-powered lead generation workflow built on **[ScrapeGraphAI]
    ↓
 4. Verify Website Reachability & Classify Lead Reasons
    ↓
-5. Build Dual Deliverable CSVs (14-Field Schema)
+5. Build Dual Deliverable CSVs (14-Field Schema, Sorted by Reviews Descending)
    ↓
 6. Generate Honest Execution Summary
 ```
@@ -155,9 +155,52 @@ Format all collected records according to the 14-field schema (refer to [Data Sc
 # else: lead_reason = f"website_{website_status}"
 ```
 
+#### Independent Review Count Sorting:
+Both final CSV files must be **independently sorted by the `reviews` column in descending numerical order**:
+* **Highest Reviews First**: Places businesses with the highest Google review counts at the top and the lowest at the bottom.
+* **Parse Numeric Review Counts**: Review strings like `(124)`, `124 reviews`, or `1,245` must be numerically parsed for comparison.
+* **Move Missing / Invalid Values to Bottom**: Records with missing (`None`, empty string), non-numeric, or invalid review counts must be placed at the very bottom.
+* **Preserve All Data & Columns**: Preserve all 14 columns, row values, and original string formatting intact (do not mutate the original `reviews` text or discard unparseable rows).
+
+```python
+import re
+
+def parse_review_count(val):
+    """Extract numeric review count from strings like '(124)', '124 reviews', '1,245', or integers."""
+    if val is None:
+        return None
+    if isinstance(val, (int, float)):
+        import math
+        return int(val) if not math.isnan(val) else None
+    val_str = str(val).strip()
+    if not val_str or val_str.lower() in ("none", "null", "nan", "-", "n/a"):
+        return None
+    cleaned = val_str.replace(",", "")
+    match = re.search(r"\d+", cleaned)
+    return int(match.group()) if match else None
+
+def sort_leads_by_reviews(leads):
+    """
+    Independently sort lead records by `reviews` in descending numerical order.
+    Highest reviews first, lowest last; missing or invalid review counts at the bottom.
+    All original data and columns are preserved.
+    """
+    return sorted(
+        leads,
+        key=lambda x: (
+            0 if parse_review_count(x.get("reviews")) is not None else 1,
+            -parse_review_count(x.get("reviews")) if parse_review_count(x.get("reviews")) is not None else 0
+        )
+    )
+
+# Sort each dataset independently before writing to CSV:
+sorted_all_leads = sort_leads_by_reviews(all_leads)
+sorted_opportunity_leads = sort_leads_by_reviews(website_opportunity_leads)
+```
+
 Generate two CSV files:
-1. `output/<location>_<niche>_all_leads.csv`: The complete roster of all unique discovered businesses.
-2. `output/<location>_<niche>_website_opportunity_leads.csv`: Filtered view containing only businesses where `lead_reason != "has_website_up"`.
+1. `output/<location>_<niche>_all_leads.csv`: The complete roster of all unique discovered businesses, sorted by `reviews` in descending numerical order (missing/invalid at the bottom).
+2. `output/<location>_<niche>_website_opportunity_leads.csv`: Filtered view containing only businesses where `lead_reason != "has_website_up"`, independently sorted by `reviews` in descending numerical order (missing/invalid at the bottom).
 
 ### Step 7: Present Honest Execution Summary
 Provide an honest summary of metrics derived directly from the generated files without data fabrication:
@@ -191,4 +234,5 @@ Deliverable Files:
 * **No Fabricated Data**: Never invent business names, contact info, or website statuses. Only report actual records collected.
 * **No Hardcoded Niches or Cities**: Always dynamically adapt queries to the user's requested domain and geography.
 * **No Anti-Bot Evasion**: Do not bypass CAPTCHAs, access controls, or authentication systems.
+* **Independent Review Count Sorting**: Both final CSV deliverables (`all_leads.csv` and `website_opportunity_leads.csv`) must be independently sorted by the `reviews` column in descending numerical order, placing businesses with the highest Google review counts first and the lowest last. Missing or invalid review counts must be placed at the bottom while preserving all existing data and columns.
 * **Excel Compatibility**: Both CSV files must use `utf-8-sig` encoding and standard 14-field columns.

@@ -151,6 +151,7 @@ graph_config = {
 3. **Website Verification & Classification**:
    - Classifies URLs into `social`, `directory`, `website`, or `none`.
    - Probes standalone websites to verify reachability.
-4. **CSV Export**:
-   - Standardizes output into the 14-field schema.
-   - Generates `[location]_[niche]_all_leads.csv` and `[location]_[niche]_website_opportunity_leads.csv`.
+4. **CSV Export & Independent Review Sorting**:
+   - Standardizes output into the 14-field schema in UTF-8-SIG encoding.
+   - Independently sorts both `[location]_[niche]_all_leads.csv` and `[location]_[niche]_website_opportunity_leads.csv` by the `reviews` column in descending numerical order (highest Google review counts first, lowest last; missing or invalid review counts moved to the bottom).
+   - Strictly preserves all existing data and columns.

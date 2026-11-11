@@ -31,7 +31,8 @@ Activate when the user asks to:
    - Standalone sites: Check with HTTP GET (12s timeout, 1 retry). Down/unreachable sites → Direct lead opportunity.
    - Functional sites (200/300) → Excluded from opportunity list.
 
-5. **Deliverables**:
+5. **Deliverables & Review Sorting**:
    - `output/[location]_[niche]_all_leads.csv`
    - `output/[location]_[niche]_website_opportunity_leads.csv`
    - Formatted in UTF-8-SIG with 14 standard schema fields.
+   - Both CSV files independently sorted by the `reviews` column in descending numerical order (highest Google review counts first, lowest last; missing or invalid review counts moved to bottom) while preserving all existing data and columns.

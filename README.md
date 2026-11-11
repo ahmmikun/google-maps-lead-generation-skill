@@ -100,7 +100,7 @@ The interactive installer guides you through configuring your AI editor or platf
  ╚██████╔╝██║ ╚═╝ ██║██║  ██║██║     ███████║
   ╚═════╝ ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝     ╚══════╝
   LEAD GENERATION & WEBSITE OPPORTUNITY ENGINE
-  Core Powered by ScrapeGraphAI · v1.0.1
+  Core Powered by ScrapeGraphAI · v1.0.2
 
 Select your AI coding assistant or editor: (Use ↑/↓, Enter to select, or press 1-8)
 
@@ -134,9 +134,10 @@ Select your AI coding assistant or editor: (Use ↑/↓, Enter to select, or pre
 * 🏙️ **Systematic Geographic Decomposition**: Overcomes Google Maps feed truncation caps (20–120 listings) by automatically partitioning cities into 8–15 administrative sectors, towns, and commercial districts.
 * 🔎 **Place ID Deduplication**: Robust cross-query deduplication via Google Maps Place IDs (`!1s...`), preventing duplicate business records across overlapping zones.
 * 🌐 **Website Health & Opportunity Detection**: Probes standalone websites via parallel HTTP checks with transient failure retry logic while classifying social profiles (Facebook, Instagram, TikTok, WhatsApp) and directories (oladoc, marham, yelp) as direct website opportunities.
-* 📊 **Dual Sales-Ready CSV Deliverables**:
+* 📊 **Dual Sales-Ready CSV Deliverables (Sorted by Reviews Descending)**:
   1. `[location]_[niche]_all_leads.csv` — Full universe of unique discovered businesses.
   2. `[location]_[niche]_website_opportunity_leads.csv` — High-intent outreach prospects (missing, broken, or social-only websites).
+  *Both CSV files are independently sorted by the `reviews` column in descending numerical order (highest Google review counts first, lowest last; missing or invalid review counts placed at the bottom) while preserving all existing data and columns.*
 * 🧹 **Pristine Data Sanitization**: Automatically strips font icon glyphs (, ) and newline artifacts (`\n`) for direct import into Excel and CRMs.
 * 🛡️ **100% Agent Skills Spec Compliant**: Fully verified with the official [`skills-ref`](https://github.com/agentskills/agentskills/tree/main/skills-ref) validator.
 
@@ -291,7 +292,7 @@ The agent reads `SKILL.md`, consults the reference guides, initializes ScrapeGra
 
 ## 📊 Deliverable Schema (14 Columns)
 
-Both output CSV files follow this exact 14-field layout in UTF-8-SIG (Excel ready):
+Both output CSV files follow this exact 14-field layout in UTF-8-SIG (Excel ready) and are **independently sorted by the `reviews` column in descending numerical order** (highest review count first, lowest last; missing or invalid counts moved to the bottom while preserving all existing data and columns):
 
 | # | Field | Type | Description |
 |---|---|---|---|

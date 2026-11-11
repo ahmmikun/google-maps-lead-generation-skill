@@ -11,4 +11,4 @@ Copy this file to `GEMINI.md` in the root of your project or CLI environment.
   - Missing URL or social profile (Facebook, Instagram, LinkedIn, TikTok, WhatsApp) → Qualified lead (`not_own_website`).
   - Standalone website unreachable (HTTP 4xx/5xx/timeout/SSL) → Qualified lead (`website_down_*`).
   - Active website (HTTP 200/300) → Excluded from opportunity list.
-- **Deliverables**: Output dual CSVs in UTF-8-SIG (`[location]_[niche]_all_leads.csv` and `[location]_[niche]_website_opportunity_leads.csv`) using the 14-field schema.
+- **Deliverables & Review Sorting**: Output dual CSVs in UTF-8-SIG (`[location]_[niche]_all_leads.csv` and `[location]_[niche]_website_opportunity_leads.csv`) using the 14-field schema, independently sorted by `reviews` in descending numerical order (highest Google review counts first, lowest last; missing or invalid review counts moved to bottom) while preserving all existing data and columns.

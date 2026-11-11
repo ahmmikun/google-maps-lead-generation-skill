@@ -7,9 +7,10 @@ When tasked with finding businesses, extracting local leads, scraping Google Map
 - **Geographic Coverage**: Never rely on a single city query. Google Maps caps search feeds at 20-120 listings due to proximity bias. Always decompose cities into 8–15 administrative sectors, towns, or commercial centers.
 - **Deduplication**: Deduplicate across overlapping zones using Google Maps Place IDs (`!1s...`).
 - **Data Sanitization**: Strip private-use font icon glyphs (`[\ue000-\uf8ff]`) and newlines (`\n`, `\r`) from phone numbers and addresses.
-- **Dual Deliverables**: Always produce both:
+- **Dual Deliverables & Review Sorting**: Always produce both:
   1. `[location]_[niche]_all_leads.csv` (Complete dataset)
   2. `[location]_[niche]_website_opportunity_leads.csv` (No website, social profile only, or verified broken website)
+  Both files must be independently sorted by the `reviews` column in descending numerical order, placing businesses with the highest Google review counts first and the lowest last; move missing or invalid review counts to the bottom while preserving all existing data and columns.
 
 ## 2. Standard 14-Column Schema
 All CSV files must use UTF-8-SIG encoding with the following columns:
